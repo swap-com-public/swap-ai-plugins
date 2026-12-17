@@ -25,13 +25,13 @@ Get invoices
 |-------|------|----------|-------------|
 | `orderId` | string,null | No | Either `orderId` or `orderName` is required, with `orderId` taking priority. |
 | `orderName` | string,null | No | Either `orderId` or `orderName` is required, with `orderId` taking priority. |
-| `items` | object[] | Yes | Filters the order's items by the provided fields.
+| `items` | object[] | Yes | Filters the order's items by the provided fields. Each entry returns at most one order item.
 
-The filters are all optional, and hence if none are provided then this will be ignored.
+The fields are checked in this order, and the first one that matches an order item is used: `variantId`, `sku` (exact), `sku` ignoring upper and lower case, `productTitle` (contained in the item title, ignoring case), `variantTitle` (contained in the variant title, ignoring case), then the item's barcode using `barcode`, or `sku` if no `barcode` was sent.
 
-If multiple filters are provided then the filter priority is: `variantId` > `sku` > `productTitle` > `variantTitle`.
+A `sku` that matches more than one order SKU when case is ignored is treated as not found. Send it with the exact casing stored on the order.
 
-If none of the fields above match an item, the order items' barcodes are checked instead, using `barcode`, or `sku` if no `barcode` was sent. |
+Entries that match no order item are left out of `itemList`. |
 | `storeId` | string | Yes |  |
 
 **`items` fields:**
