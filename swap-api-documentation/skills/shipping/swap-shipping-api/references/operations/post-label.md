@@ -89,6 +89,7 @@ Either `orderId` or `orderName` is required, with `orderId` taking priority. |
 | `boxWidth` | number | Yes | In centimetres (cm) |
 | `boxHeight` | number | Yes | In centimetres (cm) |
 | `boxLength` | number | Yes | In centimetres (cm) |
+| `fedexPackageType` | enum: BAG, BARREL, BASKET, BOX, BUCKET, BUNDLE, CAGE, CARTON, CASE, CHEST, CONTAINER, CRATE, CYLINDER, DRUM, ENVELOPE, HAMPER, OTHER, PACKAGE, PAIL, PALLET, PARCEL, PIECE, REEL, ROLL, SACK, SHRINKWRAPPED, SKID, TANK, TOTEBIN, TUBE, UNIT | No | Optional. Required for FedEx direct shipments to CA. |
 | `items` | object[] | Yes |  |
 
 ## Responses
@@ -99,7 +100,7 @@ Either `orderId` or `orderName` is required, with `orderId` taking priority. |
 | 400 | Bad Request |
 | 401 | Unauthorized |
 | 404 | Not Found |
-| 422 | Unprocessable Entity |
+| 422 | Unprocessable Entity. When the carrier rejects the shipment, the same request will usually keep failing until the details named in the message are corrected. |
 | 500 | Internal Server Error |
 
 **Success Response Schema** (inline):
